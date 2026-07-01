@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  {% if show_post %}
+  <div class="post-container">
+    <div class="post-header">
+      <img src="{{ subreddit_icon }}" alt="Subreddit icon" class="subreddit-avatar">
+      <div class="post-info">
+        <span class="subreddit-line">r/{{ subreddit }}<span class="time-ago">• {{ time_ago }}</span>
+        </span>
+        <span class="author">{{ author }}</span>
+      </div>
+    </div>
+    <h1 class="post-title">{{ title }}</h1>
+    <div class="icons">
+      <div class="comments">
+      <img src="img/arriba.png" alt="">
+      <span class="upvote-count">0</span>
+      <img src="img/abajo.png" alt="">
+      </div>
+      <div class="comments">
+      <img src="img/comentario.png" alt="">
+      <span class="comment-count">0</span>
+      </div>
+      <div class="comments">
+        <img src="img/compartir.png" alt="">
+        <span> Share</span>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% for c in comments %}
+  <div class="post-container">
+    <div class="comment-header">
+      <img src="{{ c.avatar }}" alt="avatar">
+      <span style="color: #1c1c1c;">{{ c.author }}  <span class="time-ago">•  {{ c.time_ago }}</span></span>
+    </div>
+    <div class="comment-body">{{ c.body }}</div>
+    <div class="icons">
+      <div class="comments">
+      <img src="img/arriba.png" alt="">
+      <span class="upvote-count">0</span>
+      <img src="img/abajo.png" alt="">
+      </div>
+      <div class="comments">
+      <img src="img/comentario.png" alt="">
+      <span class="comment-count">0</span>
+      </div>
+      <div class="comments">
+        <img src="img/compartir.png" alt="">
+        <span> Share</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <script>
+    function getRandomNumber(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    document.querySelectorAll(".upvote-count").forEach((el) => {
+    el.textContent = getRandomNumber(1, 10);
+    });
+
+    document.querySelectorAll(".comment-count").forEach((el) => {
+    el.textContent = getRandomNumber(1, 10);
+    });
+
+    function updateVote(change) {
+      let upvoteCount = document.getElementById('upvote-count');
+      let currentVotes = parseInt(upvoteCount.textContent);
+      upvoteCount.textContent = currentVotes + change;
+    }
+  </script>
+</body>
+</html>

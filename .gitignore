@@ -1,0 +1,28 @@
+# Credenciales y variables de entorno
+.env
+
+# Cache de Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Archivos de entorno virtual
+.venv/
+venv/
+env/
+
+# Archivos multimedia generados localmente (no subir para evitar peso excesivo)
+*.mp4
+*.png
+*.wav
+*.mp3
+temp_reddit.html
+
+# Excepciones: Permitir imágenes estáticas que estén dentro de img/
+!img/
+!img/**/*.png
+
+# Carpetas de recursos grandes o temporales
+model/
+guiones/
